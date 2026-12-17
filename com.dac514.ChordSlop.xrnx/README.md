@@ -157,17 +157,8 @@ The text at the bottom of the window tells you what a pad press will do.
 You can step edit without leaving the ChordSlop window. While it has the
 focus and *QWERTY pads* is on:
 
-- Esc turns edit mode on and off. To close the window, use its close button,
-  or clear *QWERTY pads* and press Esc.
-- Up and Down move the cursor one line. At the edge of a pattern, the cursor
-  moves the same way as after a chord.
-- Left and Right move the cursor one column, and on into the next track. They
-  move by whole note or effect columns, because a tool cannot select the
-  volume, panning or delay part of a column.
-- Tab works like Right, and Shift+Tab works like Left.
-- While the song plays with follow on, Up and Down do nothing.
-- With Shift, Ctrl or Alt held, these keys go to Renoise. Shift+Tab is the
-  one exception.
+- Esc turns edit mode on and off. Close the window with its close button.
+- The arrow keys move the cursor. Tab and Shift+Tab work like Right and Left.
 
 ChordSlop uses one note column for each note and adds columns when it needs
 them. Each chord is one undo step. The pads play the selected instrument, and

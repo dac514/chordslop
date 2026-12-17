@@ -77,4 +77,36 @@ t.eq(
 t.eq(input.qwerty_handles { name = "space" }, false, "non-piano key passes through")
 t.eq(#input.PAD_KEYS, 16, "sixteen key labels")
 
+-- step-editing keys
+t.eq(input.nav_action { name = "esc" }, "toggle_edit", "esc toggles edit mode")
+t.eq(input.nav_action { name = "up", modifier_flags = {} }, "up", "up arrow")
+t.eq(input.nav_action { name = "down" }, "down", "down arrow")
+t.eq(input.nav_action { name = "left" }, "left", "left arrow")
+t.eq(input.nav_action { name = "right" }, "right", "right arrow")
+t.eq(input.nav_action { name = "tab" }, "right", "tab does what right does")
+t.eq(
+  input.nav_action { name = "tab", modifier_flags = { shift = true } },
+  "left",
+  "shift+tab does what left does"
+)
+t.eq(
+  input.nav_action { name = "tab", modifier_flags = { shift = true, control = true } },
+  nil,
+  "ctrl+shift+tab goes to Renoise"
+)
+t.eq(input.nav_action { name = "z", note = 0 }, nil, "piano key is not navigation")
+t.eq(input.nav_action { name = "space" }, nil, "space goes to Renoise")
+for _, flag in ipairs { "shift", "control", "alt", "meta" } do
+  t.eq(
+    input.nav_action { name = "up", modifier_flags = { [flag] = true } },
+    nil,
+    flag .. "+up goes to Renoise"
+  )
+  t.eq(
+    input.nav_action { name = "esc", modifier_flags = { [flag] = true } },
+    nil,
+    flag .. "+esc goes to Renoise"
+  )
+end
+
 t.done()

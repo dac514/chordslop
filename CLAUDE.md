@@ -90,7 +90,7 @@ docs/renoise/                 vendored xrnx guide pages (start/, guide/)
 <Id>.xrnx/main.lua            thin entry: package.path, preferences schema (ChordSlopPreset model, then ChordSlopPreferences), APP.start(), dev bridge
 <Id>.xrnx/src/app.lua         App.start/stop, App.reg (menu/key/notifier/timer/midi), dialog key/focus/watch handlers, App.guard, App.defer
 <Id>.xrnx/src/ui.lua          ViewBuilder dialog: header, circle-of-fifths stack (canvas + ring buttons), 4x4 pads, editor with keyboard canvas, voicing switch, footer; returns (vb, root, ctl)
-<Id>.xrnx/src/player.lua      held notes, trigger_instrument_note_on/off, applies record plans to the pattern
+<Id>.xrnx/src/player.lua      held notes, trigger_instrument_note_on/off, applies record plans to the pattern, toggles edit mode and moves the cursor
 <Id>.xrnx/src/store.lua       preferences adapter: pads <-> number lists, user preset DocumentList CRUD
 <Id>.xrnx/src/anim.lua        circle rotation tween on an App.reg timer
 <Id>.xrnx/src/theory.lua      pure: chord types, modes, build_notes, roman numeral analysis (tests/theory_test.lua)
@@ -98,7 +98,8 @@ docs/renoise/                 vendored xrnx guide pages (start/, guide/)
 <Id>.xrnx/src/voicing.lua     pure: the notes a pad plays in the Close, Open and Wide styles (bass + upper chord)
 <Id>.xrnx/src/keyboard.lua    pure: key geometry of the keyboard under the pad editor
 <Id>.xrnx/src/circle.lua      pure: circle-of-fifths geometry, rotation targets, easing, ring chords
-<Id>.xrnx/src/input.lua       pure: MIDI decode, MIDI/QWERTY note -> pad index
+<Id>.xrnx/src/input.lua       pure: MIDI decode, MIDI/QWERTY note -> pad index, Esc/arrow/Tab keys -> step-edit action
+<Id>.xrnx/src/cursor.lua      pure: pattern cursor moves for the arrow keys (lines across patterns, columns across tracks)
 <Id>.xrnx/src/record.lua      pure: where a chord is written (step/live), note-off placement
 <Id>.xrnx/src/presets.lua     pure: degree-based factory presets and rendering into pads
 <Id>.xrnx/src/colors.lua      pure: pad palette from the theme button colour
@@ -210,6 +211,15 @@ tests/helper.lua              test helpers for tests/*_test.lua
   on a Renoise that is already up, so they never show it: only a fresh Renoise start does.
   Keep `App.start` to menus, key bindings and `renoise.tool()` observables; register
   `renoise.app()` observables when a dialog first opens (in `App.show_dialog`).
+- LuaJIT allows at most 60 upvalues in one function. `M.build` in `src/ui.lua` is at 59, so one
+  more module-level local that it uses makes `ui.lua` fail to load when the dialog opens.
+  Neither LuaLS nor the tests catch this. The Renoise parse step of `just check` reads the
+  *installed* copy, so it catches it only after `just reload`. To check the working copy, run
+  `luajit -e 'assert(loadfile("com.dac514.ChordSlop.xrnx/src/ui.lua"))'`.
+- With the song stopped, follow on and edit mode off, a write to `selected_line_index` lands
+  late: a read in the same Lua call still returns the old line, and the playback position
+  moves with the cursor. Real key presses are separate callbacks, so they work. When testing
+  cursor moves with `just eval`, send one key per call and read the line in the next call.
 
 ## Git
 

@@ -294,19 +294,42 @@ function App.close_dialogs()
   App.on_dialog_closed()
 end
 
----Dialog key handler: Esc closes, piano keys play pads, everything else is
----handed back to Renoise so its shortcuts keep working.
+---Dialog key handler. With *QWERTY pads* on, the computer keyboard drives
+---ChordSlop: piano keys play pads, Esc toggles edit mode, the arrow keys move
+---the pattern cursor and Tab/Shift+Tab work as Right/Left, so step editing
+---works without leaving the dialog (Renoise passes returned keys to global
+---shortcuts only, never to the pattern editor). With it off, Esc closes the
+---dialog. Everything else is handed back to Renoise so its global shortcuts
+---keep working.
 ---@param dialog renoise.Dialog
 ---@param key KeyEvent
 ---@return KeyEvent?
 function App.key_handler(dialog, key)
-  if key.name == "esc" then
+  local qwerty = App.prefs().qwerty_enabled.value
+  if not qwerty and key.name == "esc" then
     App.on_dialog_closed()
     dialog:close()
     return nil
   end
+  local action = qwerty and input.nav_action(key)
+  if action then
+    -- act on the press and on arrow/Tab repeats; swallow releases either way
+    if key.state ~= "released" and not (key.repeated and action == "toggle_edit") then
+      if action == "toggle_edit" then
+        player.toggle_edit_mode()
+      else
+        player.move_cursor(action)
+      end
+    end
+    return nil
+  end
+  if key.repeated then
+    -- repeats are on for navigation only: one chord per pad press, and no
+    -- repeated Renoise shortcuts (a held Space must not toggle playback)
+    return nil
+  end
   local ctl = App.ctl
-  if ctl and App.prefs().qwerty_enabled.value and input.qwerty_handles(key) then
+  if ctl and qwerty and input.qwerty_handles(key) then
     local pad = input.qwerty_pad(key.note)
     if pad then
       if key.state == "released" then
@@ -341,7 +364,8 @@ end
 ---The guarded timer callback; one instance so `reg.untimer` can find it.
 App.watch_timer = App.guard(App.watch_dialog)
 
----Cleanup once the main dialog is gone (Esc, window close, new song, stop).
+---Cleanup once the main dialog is gone (window close, Esc with QWERTY pads
+---off, new song, stop).
 function App.on_dialog_closed()
   player.release_all()
   reg.close_midi()
@@ -376,7 +400,7 @@ function App.show_dialog()
     App.name,
     root,
     App.guard(App.key_handler),
-    { send_key_repeat = false, send_key_release = true },
+    { send_key_repeat = true, send_key_release = true },
     App.guard(App.focus_handler)
   )
   App.register_dialog("main", dialog, vb, root)

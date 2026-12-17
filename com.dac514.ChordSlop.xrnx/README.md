@@ -13,8 +13,8 @@ each chord into the pattern.
 2. Choose a *Key* and a *Preset*. The pads now hold chords that belong
    together.
 3. Press the pads. The keys `z s x d` play the first row.
-4. Enable edit mode in Renoise and press a pad. ChordSlop writes the chord at
-   the cursor.
+4. Press Esc to turn on edit mode, then press a pad. ChordSlop writes the
+   chord at the cursor. The arrow keys move the cursor.
 
 Point the mouse at any control to read what it does. You can also assign a key
 to *Global > Tools > Show ChordSlop*.
@@ -124,7 +124,8 @@ the chord.
 
 **Computer keyboard.** The ChordSlop window must have the focus. The keys
 `z s x d c v g b h n j m` play pads 1 to 12, and `q 2 w 3` play pads 13 to 16.
-Clear *QWERTY pads* to send every key to Renoise.
+Esc, the arrow keys and Tab are for recording, as described below. Clear
+*QWERTY pads* to turn all of this off.
 
 **MIDI.** Choose your MIDI device. Then choose how its 16 notes map to the
 grid:
@@ -151,6 +152,12 @@ The text at the bottom of the window tells you what a pad press will do.
   cursor. The cursor then moves by the edit step.
 - With edit mode on and the song playing, ChordSlop writes the chord at the
   playhead. It writes the note-offs where you release the pad.
+
+You can step edit without leaving the ChordSlop window. While it has the
+focus and *QWERTY pads* is on:
+
+- Esc turns edit mode on and off. Close the window with its close button.
+- The arrow keys move the cursor. Tab and Shift+Tab work like Right and Left.
 
 ChordSlop uses one note column for each note and adds columns when it needs
 them. Each chord is one undo step. The pads play the selected instrument, and

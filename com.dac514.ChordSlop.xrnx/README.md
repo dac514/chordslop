@@ -125,8 +125,7 @@ the chord.
 **Computer keyboard.** The ChordSlop window must have the focus. The keys
 `z s x d c v g b h n j m` play pads 1 to 12, and `q 2 w 3` play pads 13 to 16.
 Esc, the arrow keys and Tab are for recording, as described below. Clear
-*QWERTY pads* to turn all of this off. Esc then closes the window, and every
-other key goes to Renoise.
+*QWERTY pads* to turn all of this off.
 
 **MIDI.** Choose your MIDI device. Then choose how its 16 notes map to the
 grid:

@@ -103,6 +103,10 @@ local TIP_BASS = "Bass note of the selected pad. Inversion: the chord tone that 
 local TIP_KEYBOARD = "The notes of the selected pad, or of the pads that sound right now. "
   .. "The bass is amber. An arrow at either end marks notes beyond the keyboard."
 
+local TIP_STATUS = "What a pad press will do right now.\n\n"
+  .. "While this window has focus, Esc turns edit mode on and off, "
+  .. "the arrow keys move the pattern cursor, and Tab and Shift+Tab work like Right and Left."
+
 local TIP_LAYOUT = "How the 16 controller notes land on the grid. Rows top to bottom: lowest note top-left. "
   .. "Rows bottom to top: lowest note bottom-left, like a drum machine. MPK mini banks: bank A on the top "
   .. "two rows and bank B below, each laid out like the controller (pads 1-4 bottom, 5-8 top)."
@@ -1582,7 +1586,7 @@ function M.build(app, palette)
       vb:checkbox { id = "animate", bind = prefs.animate },
       vb:text { text = "Animate", tooltip = "Turn the circle smoothly when the key or mode changes" },
     },
-    vb:text { id = "status", style = "disabled", tooltip = "What a pad press will do right now" },
+    vb:text { id = "status", style = "disabled", tooltip = TIP_STATUS },
   }
 
   local root = vb:column {

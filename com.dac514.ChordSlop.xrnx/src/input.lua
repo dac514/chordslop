@@ -120,6 +120,38 @@ end
 ---@field note integer?
 ---@field modifier_flags { shift: boolean?, control: boolean?, alt: boolean?, meta: boolean? }?
 
+---@alias NavAction "toggle_edit"|"up"|"down"|"left"|"right"
+
+---Keys the dialog handles itself for step editing, by `KeyEvent.name`.
+---@type table<string, NavAction>
+M.NAV_KEYS = {
+  esc = "toggle_edit",
+  up = "up",
+  down = "down",
+  left = "left",
+  right = "right",
+  tab = "right",
+}
+
+---The step-editing action of a dialog key: Esc toggles edit mode, the arrow
+---keys move the pattern cursor, Tab does what Right does and Shift+Tab what
+---Left does. Any other modifier leaves the key to Renoise.
+---@param key KeyEventLike|KeyEvent
+---@return NavAction?
+function M.nav_action(key)
+  local flags = key.modifier_flags or {}
+  if flags.control or flags.alt or flags.meta then
+    return nil
+  end
+  if flags.shift then
+    if key.name == "tab" then
+      return "left"
+    end
+    return nil
+  end
+  return M.NAV_KEYS[key.name]
+end
+
 ---Should the dialog treat this key as a pad trigger? Piano keys without
 ---control/alt/meta only, so shortcuts keep working.
 ---@param key KeyEventLike|KeyEvent

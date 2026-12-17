@@ -90,7 +90,7 @@ docs/renoise/                 vendored xrnx guide pages (start/, guide/)
 <Id>.xrnx/main.lua            thin entry: package.path, preferences schema (ChordSlopPreset model, then ChordSlopPreferences), APP.start(), dev bridge
 <Id>.xrnx/src/app.lua         App.start/stop, App.reg (menu/key/notifier/timer/midi), dialog key/focus/watch handlers, App.guard, App.defer
 <Id>.xrnx/src/ui.lua          ViewBuilder dialog: header, circle-of-fifths stack (canvas + ring buttons), 4x4 pads, editor with keyboard canvas, voicing switch, footer; returns (vb, root, ctl)
-<Id>.xrnx/src/player.lua      held notes, trigger_instrument_note_on/off, applies record plans to the pattern
+<Id>.xrnx/src/player.lua      held notes, trigger_instrument_note_on/off, applies record plans to the pattern, toggles edit mode and moves the cursor
 <Id>.xrnx/src/store.lua       preferences adapter: pads <-> number lists, user preset DocumentList CRUD
 <Id>.xrnx/src/anim.lua        circle rotation tween on an App.reg timer
 <Id>.xrnx/src/theory.lua      pure: chord types, modes, build_notes, roman numeral analysis (tests/theory_test.lua)
@@ -98,7 +98,8 @@ docs/renoise/                 vendored xrnx guide pages (start/, guide/)
 <Id>.xrnx/src/voicing.lua     pure: the notes a pad plays in the Close, Open and Wide styles (bass + upper chord)
 <Id>.xrnx/src/keyboard.lua    pure: key geometry of the keyboard under the pad editor
 <Id>.xrnx/src/circle.lua      pure: circle-of-fifths geometry, rotation targets, easing, ring chords
-<Id>.xrnx/src/input.lua       pure: MIDI decode, MIDI/QWERTY note -> pad index
+<Id>.xrnx/src/input.lua       pure: MIDI decode, MIDI/QWERTY note -> pad index, Esc/arrow/Tab keys -> step-edit action
+<Id>.xrnx/src/cursor.lua      pure: pattern cursor moves for the arrow keys (lines across patterns, columns across tracks)
 <Id>.xrnx/src/record.lua      pure: where a chord is written (step/live), note-off placement
 <Id>.xrnx/src/presets.lua     pure: degree-based factory presets and rendering into pads
 <Id>.xrnx/src/colors.lua      pure: pad palette from the theme button colour

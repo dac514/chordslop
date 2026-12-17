@@ -5,6 +5,7 @@
   gets its note-off, whatever happens to the dialog in between.
 ]]
 
+local cursor = require "src.cursor"
 local pads_mod = require "src.pads"
 local record = require "src.record"
 local voicing = require "src.voicing"
@@ -195,6 +196,123 @@ end
 ---Forget held pads without sending note-offs (the song they belong to is gone).
 function M.clear()
   M.held = {}
+end
+
+-- Step editing from the dialog ------------------------------------------------
+
+---Turn Renoise's edit mode on or off (Esc in the ChordSlop window).
+function M.toggle_edit_mode()
+  local song = renoise.song()
+  if not song then
+    return
+  end
+  song.transport.edit_mode = not song.transport.edit_mode
+end
+
+---Move the cursor by lines, across patterns like the edit step does. While
+---the song plays with follow on, the playhead owns the line: do nothing.
+---@param song renoise.Song
+---@param delta integer
+local function move_line(song, delta)
+  local transport = song.transport
+  if transport.playing and transport.follow_player then
+    return
+  end
+  local sequencer = song.sequencer
+  local sequence = song.selected_sequence_index
+  local prev_lines = nil
+  if sequence > 1 then
+    prev_lines = song:pattern(sequencer:pattern(sequence - 1)).number_of_lines
+  end
+  local line, sequence_delta = cursor.move_line(
+    song.selected_line_index,
+    delta,
+    song.selected_pattern.number_of_lines,
+    transport.wrapped_pattern_edit,
+    prev_lines,
+    sequence < #sequencer.pattern_sequence
+  )
+  if sequence_delta ~= 0 then
+    song.selected_sequence_index = sequence + sequence_delta
+  end
+  song.selected_line_index = math.min(line, song.selected_pattern.number_of_lines)
+end
+
+---Is the track hidden inside a collapsed group?
+---@param track renoise.Track
+---@return boolean
+local function in_collapsed_group(track)
+  local parent = track.group_parent
+  while parent do
+    if parent.group_collapsed then
+      return true
+    end
+    -- a group track is a track too, which the definitions do not declare
+    parent = (parent --[[@as renoise.Track]]).group_parent
+  end
+  return false
+end
+
+---The song's tracks as `cursor` sees them. Tracks hidden inside a collapsed
+---group count as having no columns, so the cursor skips them.
+---@param song renoise.Song
+---@return CursorTrack[]
+local function cursor_tracks(song)
+  ---@type CursorTrack[]
+  local tracks = {}
+  for i, track in ipairs(song.tracks) do
+    if in_collapsed_group(track) then
+      tracks[i] = { notes = 0, effects = 0 }
+    else
+      tracks[i] = { notes = track.visible_note_columns, effects = track.visible_effect_columns }
+    end
+  end
+  return tracks
+end
+
+---Select a track and one of its columns.
+---@param song renoise.Song
+---@param track integer
+---@param note_column integer
+---@param effect_column integer
+local function select_column(song, track, note_column, effect_column)
+  if note_column == 0 and effect_column == 0 then
+    return
+  end
+  if track ~= song.selected_track_index then
+    song.selected_track_index = track
+  end
+  if note_column > 0 then
+    song.selected_note_column_index = note_column
+  else
+    song.selected_effect_column_index = effect_column
+  end
+end
+
+---Move the pattern cursor for an arrow key in the ChordSlop window (Tab and
+---Shift+Tab arrive here as Right and Left).
+---@param action NavAction
+function M.move_cursor(action)
+  local song = renoise.song()
+  if not song then
+    return
+  end
+  if action == "up" then
+    move_line(song, -1)
+  elseif action == "down" then
+    move_line(song, 1)
+  elseif action == "left" or action == "right" then
+    select_column(
+      song,
+      cursor.move_column(
+        cursor_tracks(song),
+        song.selected_track_index,
+        song.selected_note_column_index,
+        song.selected_effect_column_index,
+        action == "right" and 1 or -1
+      )
+    )
+  end
 end
 
 return M

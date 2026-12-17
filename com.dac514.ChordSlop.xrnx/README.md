@@ -13,8 +13,8 @@ each chord into the pattern.
 2. Choose a *Key* and a *Preset*. The pads now hold chords that belong
    together.
 3. Press the pads. The keys `z s x d` play the first row.
-4. Enable edit mode in Renoise and press a pad. ChordSlop writes the chord at
-   the cursor.
+4. Press Esc to turn on edit mode, then press a pad. ChordSlop writes the
+   chord at the cursor. The arrow keys move the cursor.
 
 Point the mouse at any control to read what it does. You can also assign a key
 to *Global > Tools > Show ChordSlop*.
@@ -124,7 +124,8 @@ the chord.
 
 **Computer keyboard.** The ChordSlop window must have the focus. The keys
 `z s x d c v g b h n j m` play pads 1 to 12, and `q 2 w 3` play pads 13 to 16.
-Clear *QWERTY pads* to send every key to Renoise.
+Clear *QWERTY pads* to send these keys to Renoise instead. Esc, the arrow
+keys and Tab are for recording, as described below.
 
 **MIDI.** Choose your MIDI device. Then choose how its 16 notes map to the
 grid:
@@ -151,6 +152,20 @@ The text at the bottom of the window tells you what a pad press will do.
   cursor. The cursor then moves by the edit step.
 - With edit mode on and the song playing, ChordSlop writes the chord at the
   playhead. It writes the note-offs where you release the pad.
+
+You can step edit without leaving the ChordSlop window. While it has the
+focus:
+
+- Esc turns edit mode on and off. To close the window, use its close button.
+- Up and Down move the cursor one line. At the edge of a pattern, the cursor
+  moves the same way as after a chord.
+- Left and Right move the cursor one column, and on into the next track. They
+  move by whole note or effect columns, because a tool cannot select the
+  volume, panning or delay part of a column.
+- Tab works like Right, and Shift+Tab works like Left.
+- While the song plays with follow on, Up and Down do nothing.
+- With Shift, Ctrl or Alt held, these keys go to Renoise. Shift+Tab is the
+  one exception.
 
 ChordSlop uses one note column for each note and adds columns when it needs
 them. Each chord is one undo step. The pads play the selected instrument, and

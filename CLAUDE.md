@@ -211,6 +211,15 @@ tests/helper.lua              test helpers for tests/*_test.lua
   on a Renoise that is already up, so they never show it: only a fresh Renoise start does.
   Keep `App.start` to menus, key bindings and `renoise.tool()` observables; register
   `renoise.app()` observables when a dialog first opens (in `App.show_dialog`).
+- LuaJIT allows at most 60 upvalues in one function. `M.build` in `src/ui.lua` is at 59, so one
+  more module-level local that it uses makes `ui.lua` fail to load when the dialog opens.
+  Neither LuaLS nor the tests catch this. The Renoise parse step of `just check` reads the
+  *installed* copy, so it catches it only after `just reload`. To check the working copy, run
+  `luajit -e 'assert(loadfile("com.dac514.ChordSlop.xrnx/src/ui.lua"))'`.
+- With the song stopped, follow on and edit mode off, a write to `selected_line_index` lands
+  late: a read in the same Lua call still returns the old line, and the playback position
+  moves with the cursor. Real key presses are separate callbacks, so they work. When testing
+  cursor moves with `just eval`, send one key per call and read the line in the next call.
 
 ## Git
 

@@ -124,8 +124,9 @@ the chord.
 
 **Computer keyboard.** The ChordSlop window must have the focus. The keys
 `z s x d c v g b h n j m` play pads 1 to 12, and `q 2 w 3` play pads 13 to 16.
-Clear *QWERTY pads* to send these keys to Renoise instead. Esc, the arrow
-keys and Tab are for recording, as described below.
+Esc, the arrow keys and Tab are for recording, as described below. Clear
+*QWERTY pads* to turn all of this off. Esc then closes the window, and every
+other key goes to Renoise.
 
 **MIDI.** Choose your MIDI device. Then choose how its 16 notes map to the
 grid:
@@ -154,9 +155,10 @@ The text at the bottom of the window tells you what a pad press will do.
   playhead. It writes the note-offs where you release the pad.
 
 You can step edit without leaving the ChordSlop window. While it has the
-focus:
+focus and *QWERTY pads* is on:
 
-- Esc turns edit mode on and off. To close the window, use its close button.
+- Esc turns edit mode on and off. To close the window, use its close button,
+  or clear *QWERTY pads* and press Esc.
 - Up and Down move the cursor one line. At the edge of a pattern, the cursor
   moves the same way as after a chord.
 - Left and Right move the cursor one column, and on into the next track. They

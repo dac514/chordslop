@@ -12,4 +12,5 @@
   <DocumentationPath>README.md</DocumentationPath>
   <Homepage>https://github.com/dac514/chordslop</Homepage>
   <Discussion>https://forum.renoise.com/t/new-tool-3-5-ai-chordslop/79827</Discussion>
+  <Repository>https://github.com/dac514/chordslop</Repository>
 </RenoiseScriptingTool>
